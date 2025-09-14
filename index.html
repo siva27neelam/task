@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WH Questions Weekly Plan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        :root{
+          --bg: linear-gradient(135deg, #6B73FF 0%, #9B59B6 25%, #E74C3C 50%, #F39C12 75%, #2ECC71 100%);
+          --panel: #ffffff;
+          --panel-shadow: rgba(0,0,0,0.15);
+          --text-primary: #2c3e50;
+          --text-secondary: #7f8c8d;
+          --accent-tab: #6B73FF;
+          --accent-what: #FF6B6B;
+          --accent-where: #4ECDC4;
+          --accent-when: #FFE66D;
+          --accent-who: #A8E6CF;
+          --accent-why: #FFB3BA;
+          --accent-how: #B4A7D6;
+          --accent-memory: #FFDFBA;
+          --question-bg: #f8f9fa;
+          --question-hover: #ffffff;
+          --gap: 24px;
+          --maxwidth: 1200px;
+          font-family: "Poppins", "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+        }
+
+        *{box-sizing:border-box}
+
+        body{
+          margin:0;
+          background:var(--bg);
+          color:var(--text-primary);
+          -webkit-font-smoothing:antialiased;
+          -moz-osx-font-smoothing:grayscale;
+          padding:32px;
+          display:flex;
+          justify-content:center;
+          font-size:16px;
+          line-height:1.6;
+          min-height:100vh;
+        }
+
+        .wrap{
+          width:100%;
+          max-width:var(--maxwidth);
+        }
+
+        header{
+          display:flex;
+          align-items:flex-end;
+          justify-content:space-between;
+          gap:24px;
+          margin-bottom:28px;
+        }
+
+        .title {
+          display:flex;
+          flex-direction:column;
+        }
+
+        .title h1{
+          margin:0;
+          font-size:2.4rem;
+          font-weight:700;
+          letter-spacing:-0.025em;
+          color:#ffffff;
+          text-shadow:0 2px 8px rgba(0,0,0,0.2);
+        }
+        .title p{
+          margin-top:8px;
+          color:rgba(255,255,255,0.9);
+          font-size:1.05rem;
+          font-weight:500;
+        }
+
+        /* Tabs */
+        .tabs {
+          background:rgba(255,255,255,0.15);
+          backdrop-filter:blur(15px);
+          display:flex;
+          gap:2px;
+          flex-wrap:wrap;
+          padding:4px;
+          border:1px solid rgba(255,255,255,0.25);
+        }
+
+        .tab{
+          background:transparent;
+          border:none;
+          padding:14px 18px;
+          cursor:pointer;
+          color:rgba(255,255,255,0.8);
+          font-weight:600;
+          font-size:0.95rem;
+          transition:all .2s ease;
+          position:relative;
+        }
+
+        .tab:hover{
+          color:#ffffff;
+          background:rgba(255,255,255,0.1);
+        }
+        .tab.active{
+          background:#ffffff;
+          color:var(--accent-tab);
+          box-shadow:0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        /* Container panel */
+        .panel {
+          background:var(--panel);
+          padding:36px;
+          box-shadow:0 20px 40px var(--panel-shadow);
+          border:1px solid rgba(255,255,255,0.3);
+          min-height:520px;
+          backdrop-filter:blur(20px);
+        }
+
+        .day-head{
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:16px;
+          margin-bottom:28px;
+          padding-bottom:20px;
+          border-bottom:3px solid #ecf0f1;
+        }
+        .day-title{
+          font-size:1.85rem;
+          margin:0;
+          color:var(--text-primary);
+          font-weight:700;
+        }
+        .day-sub{
+          color:var(--text-secondary);
+          font-size:1.1rem;
+          margin-top:6px;
+          font-weight:500;
+        }
+
+        /* groups grid */
+        .groups {
+          display:grid;
+          grid-template-columns:repeat(2,1fr);
+          gap:var(--gap);
+        }
+
+        .group {
+          background: linear-gradient(145deg, #ffffff, #f1f2f6);
+          padding:28px;
+          border-left:6px solid #bdc3c7;
+          box-shadow:0 6px 20px rgba(0,0,0,0.08);
+          transition:all 0.25s ease;
+          position:relative;
+          overflow:hidden;
+        }
+
+        .group::before {
+          content:'';
+          position:absolute;
+          top:0;
+          left:0;
+          right:0;
+          height:4px;
+          background:currentColor;
+          opacity:0.8;
+        }
+
+        .group:hover {
+          transform:translateY(-3px);
+          box-shadow:0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .group p {
+          margin:0;
+          color:var(--text-primary);
+        }
+
+        .q {
+          display:block;
+          padding:14px 18px;
+          margin:8px 0;
+          background:var(--question-bg);
+          border-left:4px solid #ecf0f1;
+          font-size:1rem;
+          line-height:1.5;
+          transition:all 0.2s ease;
+          font-weight:500;
+        }
+
+        .q:hover {
+          background:var(--question-hover);
+          transform:translateX(4px);
+          box-shadow:0 3px 12px rgba(0,0,0,0.1);
+          border-left-color:#95a5a6;
+        }
+
+        .q:last-child { margin-bottom:0; }
+
+        /* Enhanced accent colors - muted vibrant */
+        .g-what {
+          border-left-color: var(--accent-what);
+          color: var(--accent-what);
+        }
+
+        .g-where {
+          border-left-color: var(--accent-where);
+          color: var(--accent-where);
+        }
+
+        .g-when {
+          border-left-color: var(--accent-when);
+          color: var(--accent-when);
+        }
+
+        .g-who {
+          border-left-color: var(--accent-who);
+          color: var(--accent-who);
+        }
+
+        .g-why {
+          border-left-color: var(--accent-why);
+          color: var(--accent-why);
+        }
+
+        .g-how {
+          border-left-color: var(--accent-how);
+          color: var(--accent-how);
+        }
+
+        .g-memory {
+          border-left-color: var(--accent-memory);
+          color: var(--accent-memory);
+        }
+
+        /* Category labels */
+        .group::after {
+          content: attr(aria-label);
+          position: absolute;
+          top: 12px;
+          right: 16px;
+          background: currentColor;
+          color: white;
+          padding: 6px 12px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          opacity: 0.9;
+        }
+
+        /* smaller screens: single column */
+        @media (max-width:920px){
+          .groups { grid-template-columns:repeat(1,1fr); }
+          .tab { flex:1 1 auto; }
+          body { padding: 24px; }
+          .panel { padding: 28px; }
+          .title h1 { font-size: 2rem; }
+        }
+
+        /* footer */
+        .footer {
+          margin-top:28px;
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:20px;
+          color:var(--text-secondary);
+          font-size:1rem;
+        }
+
+        .tip {
+          background:linear-gradient(135deg, #f8f9fa, #e9ecef);
+          padding:18px 24px;
+          border:1px solid rgba(0,0,0,0.05);
+          border-left: 6px solid var(--accent-what);
+          font-weight: 500;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        /* accessibility focus */
+        .tab:focus {
+          outline:3px solid rgba(255,255,255,0.6);
+          outline-offset:2px;
+        }
+
+        /* Loading animation */
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .pane {
+          animation: slideIn 0.35s ease;
+        }
+
+        /* Enhanced responsive design */
+        @media (max-width: 640px) {
+          .tabs {
+            flex-direction: column;
+          }
+
+          .tab {
+            text-align: center;
+          }
+
+          .day-head {
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: center;
+          }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap" role="application" aria-label="WH Questions weekly plan">
+    <header>
+        <div class="title">
+            <h1>WH Questions — Weekly Plan</h1>
+            <p>Daily prompts for cognitive & memory practice — expertly designed for focused learning.</p>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Days of the week">
+            <button class="tab active" role="tab" aria-selected="true" aria-controls="pane-monday" id="tab-monday" onclick="openTab('monday')">Monday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-tuesday" id="tab-tuesday" onclick="openTab('tuesday')">Tuesday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-wednesday" id="tab-wednesday" onclick="openTab('wednesday')">Wednesday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-thursday" id="tab-thursday" onclick="openTab('thursday')">Thursday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-friday" id="tab-friday" onclick="openTab('friday')">Friday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-saturday" id="tab-saturday" onclick="openTab('saturday')">Saturday</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="pane-sunday" id="tab-sunday" onclick="openTab('sunday')">Sunday</button>
+        </nav>
+    </header>
+
+    <!-- Panel -->
+    <section id="panel" class="panel" aria-live="polite">
+        <!-- Monday -->
+        <article id="pane-monday" class="pane" role="tabpanel" aria-labelledby="tab-monday">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Monday — Getting Started Strong</h2>
+                    <div class="day-sub">Short, simple prompts to begin the week with confidence</div>
+                </div>
+                <div style="color:var(--text-secondary);font-size:0.95rem;font-weight:500">Click any tab to switch day</div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What color is a banana?</span>
+                        <span class="q">What do we use to brush our teeth?</span>
+                        <span class="q">What do we wear on our feet?</span>
+                        <span class="q">What do we drink from a cup?</span>
+                        <span class="q">What do we eat with a spoon?</span>
+                        <span class="q">What do we use to wipe our hands?</span>
+                        <span class="q">What do we put on our head when it's sunny?</span>
+                        <span class="q">What do we use to cut paper?</span>
+                        <span class="q">What do we call the meal we eat at night?</span>
+                        <span class="q">What goes on top of pizza?</span>
+                        <span class="q">What do we use to color pictures?</span>
+                        <span class="q">What do we put in our backpack?</span>
+                        <span class="q">What sound does a dog make?</span>
+                        <span class="q">What do we use to see at night?</span>
+                        <span class="q">What do we put butter on?</span>
+                        <span class="q">What do we sleep in?</span>
+                        <span class="q">What do we put our drinks in?</span>
+                        <span class="q">What do we use to dry our hands?</span>
+                        <span class="q">What do we eat cereal from?</span>
+                        <span class="q">What sound does a cat make?</span>
+                        <span class="q">What do we wear when it's cold?</span>
+                        <span class="q">What do we use to clean our face?</span>
+                        <span class="q">What do we sit on to eat?</span>
+                        <span class="q">What do we put on our sandwich?</span>
+                        <span class="q">What do we use to write with?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we sleep?</span>
+                        <span class="q">Where do we brush our teeth?</span>
+                        <span class="q">Where do we keep milk cold?</span>
+                        <span class="q">Where do we sit to eat?</span>
+                        <span class="q">Where do we put our dirty clothes?</span>
+                        <span class="q">Where do we wash our hands?</span>
+                        <span class="q">Where do we keep our shoes?</span>
+                        <span class="q">Where do we watch TV?</span>
+                        <span class="q">Where do we put the dishes after dinner?</span>
+                        <span class="q">Where do cars go?</span>
+                        <span class="q">Where do we take a bath?</span>
+                        <span class="q">Where do we keep our toys?</span>
+                        <span class="q">Where do we put our backpack?</span>
+                        <span class="q">Where do we keep our books?</span>
+                        <span class="q">Where do we hang our coat?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we eat breakfast?</span>
+                        <span class="q">When do we go to bed?</span>
+                        <span class="q">When do we brush our teeth?</span>
+                        <span class="q">When do we wash our hands?</span>
+                        <span class="q">When do we put on pajamas?</span>
+                        <span class="q">When do we eat lunch?</span>
+                        <span class="q">When do we turn on lights?</span>
+                        <span class="q">When do we wear a coat?</span>
+                        <span class="q">When do we say good morning?</span>
+                        <span class="q">When do we take a bath?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who lives in your house?</span>
+                        <span class="q">Who makes your food?</span>
+                        <span class="q">Who reads you stories?</span>
+                        <span class="q">Who helps you get dressed?</span>
+                        <span class="q">Who drives you in the car?</span>
+                        <span class="q">Who gives you hugs?</span>
+                        <span class="q">Who plays with you?</span>
+                        <span class="q">Who tucks you in bed?</span>
+                        <span class="q">Who helps you when you're hurt?</span>
+                        <span class="q">Who makes you laugh?</span>
+                        <span class="q">Who helps you brush your teeth?</span>
+                        <span class="q">Who sits with you at dinner?</span>
+                        <span class="q">Who helps you find your toys?</span>
+                        <span class="q">Who sings to you?</span>
+                        <span class="q">Who takes care of you?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we wash our hands?</span>
+                        <span class="q">Why do we wear clothes?</span>
+                        <span class="q">Why do we eat food?</span>
+                        <span class="q">Why do we sleep?</span>
+                        <span class="q">Why do we brush our teeth?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you wash your hands?</span>
+                        <span class="q">How do you put on your shirt?</span>
+                        <span class="q">How do you hold a cup?</span>
+                        <span class="q">How do you say hello?</span>
+                        <span class="q">How do you open a door?</span>
+                        <span class="q">How do you brush your teeth?</span>
+                        <span class="q">How do you hug someone?</span>
+                        <span class="q">How do you wave goodbye?</span>
+                        <span class="q">How do you clap your hands?</span>
+                        <span class="q">How do you sit in a chair?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What did you eat for breakfast?</span>
+                        <span class="q">What shirt are you wearing?</span>
+                        <span class="q">What toy did you play with today?</span>
+                        <span class="q">What did you drink this morning?</span>
+                        <span class="q">What color shoes did you put on?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Tuesday -->
+        <article id="pane-tuesday" class="pane" role="tabpanel" aria-labelledby="tab-tuesday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Tuesday — Building Confidence</h2>
+                    <div class="day-sub">Slightly more variety to practise daily routines</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What color is an apple?</span>
+                        <span class="q">What do we eat cereal from?</span>
+                        <span class="q">What do we wear on our hands when it's cold?</span>
+                        <span class="q">What do we use to cut food?</span>
+                        <span class="q">What do we put on when it rains?</span>
+                        <span class="q">What do we call the room where we cook?</span>
+                        <span class="q">What do we use to clean our face?</span>
+                        <span class="q">What do we put our drinks in?</span>
+                        <span class="q">What do we use to write?</span>
+                        <span class="q">What do we call our first meal?</span>
+                        <span class="q">What do we use to keep food hot?</span>
+                        <span class="q">What do we call baby cats?</span>
+                        <span class="q">What sound does a cow make?</span>
+                        <span class="q">What do we use to clean the floor?</span>
+                        <span class="q">What do we put on our sandwich?</span>
+                        <span class="q">What do we wear over our shirt when it's cold?</span>
+                        <span class="q">What do we use to make our hair look nice?</span>
+                        <span class="q">What do we put our food on when we eat?</span>
+                        <span class="q">What do we use to see better?</span>
+                        <span class="q">What sound does a bird make?</span>
+                        <span class="q">What do we put on our bed to keep warm?</span>
+                        <span class="q">What do we use to turn on the TV?</span>
+                        <span class="q">What do we call the white liquid we drink?</span>
+                        <span class="q">What do we use to clean our teeth?</span>
+                        <span class="q">What do we put our head on when we sleep?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we take a bath?</span>
+                        <span class="q">Where do we keep our toys?</span>
+                        <span class="q">Where do we eat breakfast?</span>
+                        <span class="q">Where do we keep books?</span>
+                        <span class="q">Where do we put trash?</span>
+                        <span class="q">Where do we hang our coat?</span>
+                        <span class="q">Where do we sit in the car?</span>
+                        <span class="q">Where do we keep our clothes?</span>
+                        <span class="q">Where do we wash dishes?</span>
+                        <span class="q">Where do we play outside?</span>
+                        <span class="q">Where do we keep our toothbrush?</span>
+                        <span class="q">Where do we put our lunch box?</span>
+                        <span class="q">Where do we keep our socks?</span>
+                        <span class="q">Where do we put our pillow?</span>
+                        <span class="q">Where do we keep our favorite stuffed animal?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we eat dinner?</span>
+                        <span class="q">When do we wake up?</span>
+                        <span class="q">When do we get dressed?</span>
+                        <span class="q">When do we turn off lights?</span>
+                        <span class="q">When do we say good night?</span>
+                        <span class="q">When do we put on socks?</span>
+                        <span class="q">When do we use an umbrella?</span>
+                        <span class="q">When do we wash our face?</span>
+                        <span class="q">When do we clean up toys?</span>
+                        <span class="q">When do we sit down to eat?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you take a bath?</span>
+                        <span class="q">Who makes your bed?</span>
+                        <span class="q">Who cooks your meals?</span>
+                        <span class="q">Who takes you places?</span>
+                        <span class="q">Who sings to you?</span>
+                        <span class="q">Who helps you when you're hurt?</span>
+                        <span class="q">Who plays games with you?</span>
+                        <span class="q">Who says I love you?</span>
+                        <span class="q">Who helps you with your shoes?</span>
+                        <span class="q">Who reads books to you?</span>
+                        <span class="q">Who helps you reach high things?</span>
+                        <span class="q">Who makes you feel safe?</span>
+                        <span class="q">Who helps you when you're scared?</span>
+                        <span class="q">Who takes pictures of you?</span>
+                        <span class="q">Who helps you clean up?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we take a bath?</span>
+                        <span class="q">Why do we put on shoes?</span>
+                        <span class="q">Why do we drink water?</span>
+                        <span class="q">Why do we sit in car seats?</span>
+                        <span class="q">Why do we clean up toys?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you brush your hair?</span>
+                        <span class="q">How do you put on socks?</span>
+                        <span class="q">How do you turn on a light?</span>
+                        <span class="q">How do you pick up toys?</span>
+                        <span class="q">How do you hug someone?</span>
+                        <span class="q">How do you wash your face?</span>
+                        <span class="q">How do you eat with a fork?</span>
+                        <span class="q">How do you drink from a cup?</span>
+                        <span class="q">How do you put on your pajamas?</span>
+                        <span class="q">How do you say please?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What toy did you play with yesterday?</span>
+                        <span class="q">What color shirt did you wear yesterday?</span>
+                        <span class="q">What did you have for dinner last night?</span>
+                        <span class="q">What book did you read yesterday?</span>
+                        <span class="q">What made you happy yesterday?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Wednesday -->
+        <article id="pane-wednesday" class="pane" role="tabpanel" aria-labelledby="tab-wednesday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Wednesday — Mid-Week Challenge</h2>
+                    <div class="day-sub">Encourage recall and reasoning mid-week</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What color is milk?</span>
+                        <span class="q">What do we use to eat soup?</span>
+                        <span class="q">What do we put on our feet inside the house?</span>
+                        <span class="q">What do we use to dry our hands?</span>
+                        <span class="q">What do we call our middle meal?</span>
+                        <span class="q">What do we use to look outside?</span>
+                        <span class="q">What do we put our head on when we sleep?</span>
+                        <span class="q">What do we use to talk to people far away?</span>
+                        <span class="q">What do we call hot water that falls from the sky?</span>
+                        <span class="q">What do we put jam on?</span>
+                        <span class="q">What sound does a cat make?</span>
+                        <span class="q">What do we use to turn on the TV?</span>
+                        <span class="q">What do we call the things we wear to see better?</span>
+                        <span class="q">What do we use to carry groceries?</span>
+                        <span class="q">What do we put over us when we're cold in bed?</span>
+                        <span class="q">What do we use to make pictures on paper?</span>
+                        <span class="q">What do we put our lunch in?</span>
+                        <span class="q">What do we wear around our neck when it's cold?</span>
+                        <span class="q">What do we call the round thing we play with?</span>
+                        <span class="q">What sound does a duck make?</span>
+                        <span class="q">What do we put on our cereal?</span>
+                        <span class="q">What do we use to open doors?</span>
+                        <span class="q">What do we call the clothes we wear outside?</span>
+                        <span class="q">What do we use to keep our pants up?</span>
+                        <span class="q">What do we put on toast?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we keep cereal?</span>
+                        <span class="q">Where do we sit to read?</span>
+                        <span class="q">Where do we put our backpack?</span>
+                        <span class="q">Where do we keep our toothbrush?</span>
+                        <span class="q">Where do we put dirty dishes?</span>
+                        <span class="q">Where do we keep our pajamas?</span>
+                        <span class="q">Where do we put our jacket?</span>
+                        <span class="q">Where do we keep our favorite stuffed animal?</span>
+                        <span class="q">Where do we put our lunch box?</span>
+                        <span class="q">Where do we keep band-aids?</span>
+                        <span class="q">Where do we put our clean clothes?</span>
+                        <span class="q">Where do we keep our medicine?</span>
+                        <span class="q">Where do we put our towel after a bath?</span>
+                        <span class="q">Where do we keep our favorite books?</span>
+                        <span class="q">Where do we put our dirty socks?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we eat snacks?</span>
+                        <span class="q">When do we put on our shoes?</span>
+                        <span class="q">When do we comb our hair?</span>
+                        <span class="q">When do we say please?</span>
+                        <span class="q">When do we close our eyes?</span>
+                        <span class="q">When do we hold hands?</span>
+                        <span class="q">When do we use soap?</span>
+                        <span class="q">When do we sit in a chair?</span>
+                        <span class="q">When do we drink milk?</span>
+                        <span class="q">When do we zip up our jacket?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you brush your teeth?</span>
+                        <span class="q">Who makes your favorite food?</span>
+                        <span class="q">Who gives you kisses?</span>
+                        <span class="q">Who helps you get ready?</span>
+                        <span class="q">Who watches TV with you?</span>
+                        <span class="q">Who helps you clean up?</span>
+                        <span class="q">Who takes pictures of you?</span>
+                        <span class="q">Who makes you laugh?</span>
+                        <span class="q">Who helps you when you're sad?</span>
+                        <span class="q">Who listens when you talk?</span>
+                        <span class="q">Who helps you find things?</span>
+                        <span class="q">Who makes your bed comfortable?</span>
+                        <span class="q">Who helps you with your coat?</span>
+                        <span class="q">Who makes sure you're safe?</span>
+                        <span class="q">Who gives you your medicine?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we use a fork?</span>
+                        <span class="q">Why do we wear a hat?</span>
+                        <span class="q">Why do we look before crossing?</span>
+                        <span class="q">Why do we say thank you?</span>
+                        <span class="q">Why do we put toys away?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you zip your jacket?</span>
+                        <span class="q">How do you clap your hands?</span>
+                        <span class="q">How do you sit in a chair?</span>
+                        <span class="q">How do you wave goodbye?</span>
+                        <span class="q">How do you drink from a cup?</span>
+                        <span class="q">How do you brush your hair?</span>
+                        <span class="q">How do you put on your socks?</span>
+                        <span class="q">How do you make your bed?</span>
+                        <span class="q">How do you ask for help?</span>
+                        <span class="q">How do you say thank you?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What did you have for lunch yesterday?</span>
+                        <span class="q">What game did you play today?</span>
+                        <span class="q">What did you wear to bed last night?</span>
+                        <span class="q">What was your favorite snack yesterday?</span>
+                        <span class="q">What toy did you play with this morning?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Thursday -->
+        <article id="pane-thursday" class="pane" role="tabpanel" aria-labelledby="tab-thursday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Thursday — Exploring More</h2>
+                    <div class="day-sub">Add variety to the routine with new prompts</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What color is grass?</span>
+                        <span class="q">What do we use to clean our teeth?</span>
+                        <span class="q">What do we put our arms through when we dress?</span>
+                        <span class="q">What do we call the place where we sleep?</span>
+                        <span class="q">What do we use to stir our food?</span>
+                        <span class="q">What do we call water when it's very cold?</span>
+                        <span class="q">What do we use to keep our hair neat?</span>
+                        <span class="q">What do we put our feet into when we get dressed?</span>
+                        <span class="q">What sound does a bird make?</span>
+                        <span class="q">What do we use to make pictures?</span>
+                        <span class="q">What do we call the clothes we sleep in?</span>
+                        <span class="q">What do we use to clean up spills?</span>
+                        <span class="q">What do we call the round things on a car?</span>
+                        <span class="q">What do we put our lunch in?</span>
+                        <span class="q">What do we use to make noise when we're happy?</span>
+                        <span class="q">What do we put on our sandwich to make it taste good?</span>
+                        <span class="q">What do we use to see in the mirror?</span>
+                        <span class="q">What do we call the thing we sleep under?</span>
+                        <span class="q">What do we use to make our bed soft?</span>
+                        <span class="q">What sound does a horse make?</span>
+                        <span class="q">What do we put our dirty clothes in?</span>
+                        <span class="q">What do we use to lock the door?</span>
+                        <span class="q">What do we call the meal we eat when we wake up?</span>
+                        <span class="q">What do we use to cut our fingernails?</span>
+                        <span class="q">What do we put on bread to make it yummy?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we keep our socks?</span>
+                        <span class="q">Where do we put our plate when we eat?</span>
+                        <span class="q">Where do we keep soap?</span>
+                        <span class="q">Where do we hang towels?</span>
+                        <span class="q">Where do we sit when we drive?</span>
+                        <span class="q">Where do we put our pillow?</span>
+                        <span class="q">Where do we keep our favorite book?</span>
+                        <span class="q">Where do we put dirty socks?</span>
+                        <span class="q">Where do we keep our crayons?</span>
+                        <span class="q">Where do we go when we're sleepy?</span>
+                        <span class="q">Where do we keep our underwear?</span>
+                        <span class="q">Where do we put our shoes when we come inside?</span>
+                        <span class="q">Where do we keep our blanket?</span>
+                        <span class="q">Where do we put our backpack at night?</span>
+                        <span class="q">Where do we keep our special toy?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we put on our coat?</span>
+                        <span class="q">When do we say good morning?</span>
+                        <span class="q">When do we wipe our mouth?</span>
+                        <span class="q">When do we close the door?</span>
+                        <span class="q">When do we turn the lights on?</span>
+                        <span class="q">When do we sit at the table?</span>
+                        <span class="q">When do we put on our shoes?</span>
+                        <span class="q">When do we use a napkin?</span>
+                        <span class="q">When do we open a book?</span>
+                        <span class="q">When do we cover up with a blanket?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you wash your hair?</span>
+                        <span class="q">Who makes your bed?</span>
+                        <span class="q">Who gets your clothes ready?</span>
+                        <span class="q">Who helps you reach high things?</span>
+                        <span class="q">Who gives you your medicine?</span>
+                        <span class="q">Who helps you with your shoes?</span>
+                        <span class="q">Who reads books to you?</span>
+                        <span class="q">Who helps you feel better when you're sad?</span>
+                        <span class="q">Who makes you smile?</span>
+                        <span class="q">Who helps you when something is hard?</span>
+                        <span class="q">Who plays your favorite games with you?</span>
+                        <span class="q">Who makes sure you're warm at night?</span>
+                        <span class="q">Who helps you remember things?</span>
+                        <span class="q">Who takes care of you when you're sick?</span>
+                        <span class="q">Who loves you very much?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we use a napkin?</span>
+                        <span class="q">Why do we cover our mouth when we cough?</span>
+                        <span class="q">Why do we turn off lights?</span>
+                        <span class="q">Why do we close doors?</span>
+                        <span class="q">Why do we use both hands to carry?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you button your shirt?</span>
+                        <span class="q">How do you pour water in a cup?</span>
+                        <span class="q">How do you knock on a door?</span>
+                        <span class="q">How do you point to something?</span>
+                        <span class="q">How do you nod your head yes?</span>
+                        <span class="q">How do you shake your head no?</span>
+                        <span class="q">How do you give a thumbs up?</span>
+                        <span class="q">How do you whisper quietly?</span>
+                        <span class="q">How do you march like a soldier?</span>
+                        <span class="q">How do you blow a kiss?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What did you do this morning?</span>
+                        <span class="q">What book did you read yesterday?</span>
+                        <span class="q">What did you have for breakfast today?</span>
+                        <span class="q">What clothes did you wear yesterday?</span>
+                        <span class="q">What was fun about yesterday?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Friday -->
+        <article id="pane-friday" class="pane" role="tabpanel" aria-labelledby="tab-friday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Friday — End of Week Fun</h2>
+                    <div class="day-sub">Finish strong with quick recall prompts</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What do we drink from?</span>
+                        <span class="q">What do we use to pick up food?</span>
+                        <span class="q">What do we put on our body to smell good?</span>
+                        <span class="q">What do we call the thing that wakes us up?</span>
+                        <span class="q">What do we use to make our bed soft?</span>
+                        <span class="q">What do we wear around our waist?</span>
+                        <span class="q">What do we use to hold our pants up?</span>
+                        <span class="q">What do we call the meal before bedtime?</span>
+                        <span class="q">What sound does a duck make?</span>
+                        <span class="q">What do we use to open a can?</span>
+                        <span class="q">What do we put on our sandwich to make it taste good?</span>
+                        <span class="q">What do we call the thing we sleep under?</span>
+                        <span class="q">What do we use to make music?</span>
+                        <span class="q">What do we call the place where we sit to eat?</span>
+                        <span class="q">What do we use to see our reflection?</span>
+                        <span class="q">What do we call the white stuff that comes from cows?</span>
+                        <span class="q">What do we use to make our teeth clean?</span>
+                        <span class="q">What do we put on our head when it's cold?</span>
+                        <span class="q">What do we call the thing we bounce up and down?</span>
+                        <span class="q">What sound does a sheep make?</span>
+                        <span class="q">What do we put peanut butter on?</span>
+                        <span class="q">What do we use to dry ourselves after a bath?</span>
+                        <span class="q">What do we call the soft thing we hug?</span>
+                        <span class="q">What do we use to color on paper?</span>
+                        <span class="q">What do we call the clothes we wear every day?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we keep our shoes at night?</span>
+                        <span class="q">Where do we put our dirty clothes?</span>
+                        <span class="q">Where do we keep our toothpaste?</span>
+                        <span class="q">Where do we sit to put on our shoes?</span>
+                        <span class="q">Where do we keep our blanket?</span>
+                        <span class="q">Where do we put our cup after drinking?</span>
+                        <span class="q">Where do we hang our towel?</span>
+                        <span class="q">Where do we keep our clean clothes?</span>
+                        <span class="q">Where do we put our homework?</span>
+                        <span class="q">Where do we keep our favorite toy?</span>
+                        <span class="q">Where do we put our dirty dishes?</span>
+                        <span class="q">Where do we keep our hairbrush?</span>
+                        <span class="q">Where do we put our coat when we come inside?</span>
+                        <span class="q">Where do we keep our favorite stuffed animal?</span>
+                        <span class="q">Where do we put our lunch when we're done eating?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we have a snack?</span>
+                        <span class="q">When do we put our toys away?</span>
+                        <span class="q">When do we wash our face?</span>
+                        <span class="q">When do we put on clean clothes?</span>
+                        <span class="q">When do we say excuse me?</span>
+                        <span class="q">When do we tie our shoes?</span>
+                        <span class="q">When do we use the bathroom?</span>
+                        <span class="q">When do we drink water?</span>
+                        <span class="q">When do we give hugs?</span>
+                        <span class="q">When do we say I'm sorry?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you tie your shoes?</span>
+                        <span class="q">Who makes your favorite snack?</span>
+                        <span class="q">Who helps you when you're scared?</span>
+                        <span class="q">Who listens to you when you talk?</span>
+                        <span class="q">Who helps you find your toys?</span>
+                        <span class="q">Who helps you put on your coat?</span>
+                        <span class="q">Who sings songs with you?</span>
+                        <span class="q">Who helps you feel safe?</span>
+                        <span class="q">Who makes you feel happy?</span>
+                        <span class="q">Who helps you learn new things?</span>
+                        <span class="q">Who makes sure you eat healthy food?</span>
+                        <span class="q">Who helps you when you need something?</span>
+                        <span class="q">Who plays your favorite games?</span>
+                        <span class="q">Who makes you feel loved?</span>
+                        <span class="q">Who takes good care of you?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we wash our face?</span>
+                        <span class="q">Why do we eat vegetables?</span>
+                        <span class="q">Why do we hold someone's hand?</span>
+                        <span class="q">Why do we say excuse me?</span>
+                        <span class="q">Why do we share our toys?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you wash your face?</span>
+                        <span class="q">How do you give a high five?</span>
+                        <span class="q">How do you make your bed?</span>
+                        <span class="q">How do you eat with a spoon?</span>
+                        <span class="q">How do you ask for help?</span>
+                        <span class="q">How do you say I love you?</span>
+                        <span class="q">How do you clean up your toys?</span>
+                        <span class="q">How do you pet a dog gently?</span>
+                        <span class="q">How do you dance to music?</span>
+                        <span class="q">How do you show you're excited?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What did you play with this morning?</span>
+                        <span class="q">What snack did you have today?</span>
+                        <span class="q">What did you do after lunch today?</span>
+                        <span class="q">What made you laugh today?</span>
+                        <span class="q">What was your favorite part of this week?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Saturday -->
+        <article id="pane-saturday" class="pane" role="tabpanel" aria-labelledby="tab-saturday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Saturday — Weekend Relaxation</h2>
+                    <div class="day-sub">Gentle, fun prompts for weekend time together</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What do we use to clean our body?</span>
+                        <span class="q">What do we put on bread to make it taste good?</span>
+                        <span class="q">What do we wear on our feet when we go outside?</span>
+                        <span class="q">What do we use to draw on paper?</span>
+                        <span class="q">What do we call the clothes we wear to bed?</span>
+                        <span class="q">What do we use to cut our food into pieces?</span>
+                        <span class="q">What do we put in our mouth to clean our teeth?</span>
+                        <span class="q">What do we call the thing that covers our body when we sleep?</span>
+                        <span class="q">What sound does a horse make?</span>
+                        <span class="q">What do we use to make our hair look nice?</span>
+                        <span class="q">What do we call the round thing we bounce?</span>
+                        <span class="q">What do we put our food on when we eat?</span>
+                        <span class="q">What do we use to wipe our nose?</span>
+                        <span class="q">What do we call the thing we put our head through to dress?</span>
+                        <span class="q">What do we use to make marks on paper?</span>
+                        <span class="q">What do we call the sweet treat we eat after dinner?</span>
+                        <span class="q">What do we put on our hands to keep them warm?</span>
+                        <span class="q">What do we call the liquid we drink when we're thirsty?</span>
+                        <span class="q">What sound does a pig make?</span>
+                        <span class="q">What do we use to unlock a door?</span>
+                        <span class="q">What do we call the thing we sit on to eat?</span>
+                        <span class="q">What do we put in a sandwich to make it yummy?</span>
+                        <span class="q">What do we use to see when it's dark?</span>
+                        <span class="q">What do we call the soft thing we cuddle with?</span>
+                        <span class="q">What do we put on our feet before we put on shoes?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we put our clean dishes?</span>
+                        <span class="q">Where do we keep our shampoo?</span>
+                        <span class="q">Where do we sit to watch movies?</span>
+                        <span class="q">Where do we put our dirty plates?</span>
+                        <span class="q">Where do we keep our underwear?</span>
+                        <span class="q">Where do we put our backpack when we come home?</span>
+                        <span class="q">Where do we keep our snacks?</span>
+                        <span class="q">Where do we put our stuffed animals at night?</span>
+                        <span class="q">Where do we keep our tissues?</span>
+                        <span class="q">Where do we sit to color pictures?</span>
+                        <span class="q">Where do we keep our favorite cup?</span>
+                        <span class="q">Where do we put our wet clothes?</span>
+                        <span class="q">Where do we keep our special blanket?</span>
+                        <span class="q">Where do we put things we don't need anymore?</span>
+                        <span class="q">Where do we keep our clean towels?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we brush our hair?</span>
+                        <span class="q">When do we change our clothes?</span>
+                        <span class="q">When do we blow our nose?</span>
+                        <span class="q">When do we wash our hands before eating?</span>
+                        <span class="q">When do we say I love you?</span>
+                        <span class="q">When do we put our dishes away?</span>
+                        <span class="q">When do we use tissues?</span>
+                        <span class="q">When do we pick up our toys?</span>
+                        <span class="q">When do we ask for more food?</span>
+                        <span class="q">When do we go potty?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you take your medicine?</span>
+                        <span class="q">Who picks out your clothes?</span>
+                        <span class="q">Who makes you feel happy?</span>
+                        <span class="q">Who helps you when you drop something?</span>
+                        <span class="q">Who sits with you when you eat?</span>
+                        <span class="q">Who helps you blow your nose?</span>
+                        <span class="q">Who puts you to bed?</span>
+                        <span class="q">Who helps you when you need something?</span>
+                        <span class="q">Who makes your favorite meals?</span>
+                        <span class="q">Who helps you feel better when you're upset?</span>
+                        <span class="q">Who plays games with you on the weekend?</span>
+                        <span class="q">Who helps you get ready for the day?</span>
+                        <span class="q">Who makes sure you have everything you need?</span>
+                        <span class="q">Who loves spending time with you?</span>
+                        <span class="q">Who makes you feel special?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we blow our nose?</span>
+                        <span class="q">Why do we change our clothes?</span>
+                        <span class="q">Why do we put dishes in the sink?</span>
+                        <span class="q">Why do we hug people we love?</span>
+                        <span class="q">Why do we use a tissue?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you put on your shirt?</span>
+                        <span class="q">How do you blow your nose?</span>
+                        <span class="q">How do you ask for water?</span>
+                        <span class="q">How do you show someone you care?</span>
+                        <span class="q">How do you clean up after playing?</span>
+                        <span class="q">How do you say good morning?</span>
+                        <span class="q">How do you help someone feel better?</span>
+                        <span class="q">How do you show you're listening?</span>
+                        <span class="q">How do you take turns with a toy?</span>
+                        <span class="q">How do you say please and thank you?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What did you eat for dinner last night?</span>
+                        <span class="q">What clothes did you wear yesterday?</span>
+                        <span class="q">What was fun about yesterday?</span>
+                        <span class="q">What did you do before breakfast today?</span>
+                        <span class="q">What toy did you play with most this week?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <!-- Sunday -->
+        <article id="pane-sunday" class="pane" role="tabpanel" aria-labelledby="tab-sunday" style="display:none">
+            <div class="day-head">
+                <div>
+                    <h2 class="day-title">Sunday — Week Wrap-Up</h2>
+                    <div class="day-sub">Reflect on the week with gentle review questions</div>
+                </div>
+            </div>
+
+            <div class="groups">
+                <section class="group g-what" aria-label="What">
+                    <p>
+                        <span class="q">What do we sit on when we eat?</span>
+                        <span class="q">What do we use to make our food warm?</span>
+                        <span class="q">What do we wear when it's raining?</span>
+                        <span class="q">What do we call the person who lives with you?</span>
+                        <span class="q">What do we put our head on in bed?</span>
+                        <span class="q">What do we use to make our hands clean?</span>
+                        <span class="q">What do we call the thing we drink from in the morning?</span>
+                        <span class="q">What do we use to make our body dry after a bath?</span>
+                        <span class="q">What sound does a pig make?</span>
+                        <span class="q">What do we put on our feet before shoes?</span>
+                        <span class="q">What do we call the place where we keep our clothes?</span>
+                        <span class="q">What do we use to eat our favorite cereal?</span>
+                        <span class="q">What do we call the thing that keeps our drinks cold?</span>
+                        <span class="q">What do we use to make our room brighter?</span>
+                        <span class="q">What do we call the soft thing we cuddle?</span>
+                        <span class="q">What do we put on crackers to make them tasty?</span>
+                        <span class="q">What do we use to wash our hair?</span>
+                        <span class="q">What do we call the thing we use to call people?</span>
+                        <span class="q">What sound does a frog make?</span>
+                        <span class="q">What do we put on hot food to cool it down?</span>
+                        <span class="q">What do we use to make our nails short?</span>
+                        <span class="q">What do we call the thing we ride in to go places?</span>
+                        <span class="q">What do we put on our toothbrush?</span>
+                        <span class="q">What do we call the clothes we wear when we exercise?</span>
+                        <span class="q">What do we use to make our face clean?</span>
+                    </p>
+                </section>
+
+                <section class="group g-where" aria-label="Where">
+                    <p>
+                        <span class="q">Where do we keep our favorite stuffed animal?</span>
+                        <span class="q">Where do we put our medicine?</span>
+                        <span class="q">Where do we keep our favorite cup?</span>
+                        <span class="q">Where do we put our wet towel?</span>
+                        <span class="q">Where do we sit to put on our pants?</span>
+                        <span class="q">Where do we keep our clean towels?</span>
+                        <span class="q">Where do we put our favorite picture?</span>
+                        <span class="q">Where do we keep our special blanket?</span>
+                        <span class="q">Where do we put things we don't want?</span>
+                        <span class="q">Where do we keep our clean spoons?</span>
+                        <span class="q">Where do we put our pajamas when we wake up?</span>
+                        <span class="q">Where do we keep our favorite snacks?</span>
+                        <span class="q">Where do we put our clean socks?</span>
+                        <span class="q">Where do we keep our toothbrush safe?</span>
+                        <span class="q">Where do we put our toys when we're done playing?</span>
+                    </p>
+                </section>
+
+                <section class="group g-when" aria-label="When">
+                    <p>
+                        <span class="q">When do we dry our hands?</span>
+                        <span class="q">When do we put our favorite stuffed animal to bed?</span>
+                        <span class="q">When do we take our medicine?</span>
+                        <span class="q">When do we hang up our towel?</span>
+                        <span class="q">When do we put our favorite book away?</span>
+                        <span class="q">When do we wash our cup?</span>
+                        <span class="q">When do we change into comfortable clothes?</span>
+                        <span class="q">When do we turn off the TV?</span>
+                        <span class="q">When do we put on our favorite shirt?</span>
+                        <span class="q">When do we cuddle with someone we love?</span>
+                    </p>
+                </section>
+
+                <section class="group g-who" aria-label="Who">
+                    <p>
+                        <span class="q">Who helps you find your favorite toy?</span>
+                        <span class="q">Who makes sure you take your medicine?</span>
+                        <span class="q">Who helps you get your favorite snack?</span>
+                        <span class="q">Who helps you when you can't reach something?</span>
+                        <span class="q">Who reads your favorite book to you?</span>
+                        <span class="q">Who helps you pick out clothes you like?</span>
+                        <span class="q">Who makes your favorite meal?</span>
+                        <span class="q">Who says goodnight to you?</span>
+                        <span class="q">Who helps you remember important things?</span>
+                        <span class="q">Who makes you feel proud of yourself?</span>
+                        <span class="q">Who helps you learn new words?</span>
+                        <span class="q">Who makes sure you're comfortable at bedtime?</span>
+                        <span class="q">Who celebrates your accomplishments?</span>
+                        <span class="q">Who helps you when you're learning something new?</span>
+                        <span class="q">Who loves you just the way you are?</span>
+                    </p>
+                </section>
+
+                <section class="group g-why" aria-label="Why">
+                    <p>
+                        <span class="q">Why do we hang up our towel?</span>
+                        <span class="q">Why do we put our toys in the right place?</span>
+                        <span class="q">Why do we wash our favorite cup?</span>
+                        <span class="q">Why do we take care of our favorite things?</span>
+                        <span class="q">Why do we say goodnight?</span>
+                    </p>
+                </section>
+
+                <section class="group g-how" aria-label="How">
+                    <p>
+                        <span class="q">How do you dry your hands?</span>
+                        <span class="q">How do you hug your favorite stuffed animal?</span>
+                        <span class="q">How do you ask for your favorite snack?</span>
+                        <span class="q">How do you show you're happy?</span>
+                        <span class="q">How do you say goodnight?</span>
+                        <span class="q">How do you show you love someone?</span>
+                        <span class="q">How do you take care of your favorite toy?</span>
+                        <span class="q">How do you help clean up after dinner?</span>
+                        <span class="q">How do you get ready for bed?</span>
+                        <span class="q">How do you make someone smile?</span>
+                    </p>
+                </section>
+
+                <section class="group g-memory" aria-label="Memory">
+                    <p>
+                        <span class="q">What was your favorite thing you did today?</span>
+                        <span class="q">What did you like best this week?</span>
+                        <span class="q">What new thing did you learn this week?</span>
+                        <span class="q">What made you happiest this week?</span>
+                        <span class="q">What are you excited about for next week?</span>
+                    </p>
+                </section>
+            </div>
+        </article>
+
+        <div class="footer">
+            <div class="tip">💡 Expert tip: Ask questions naturally during daily routines and celebrate every answer — consistent practice builds lasting confidence and communication skills.</div>
+            <div style="color:var(--text-secondary);font-size:0.95rem;font-weight:500">Designed for ages 6–8 • Print-friendly • Accessible</div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Tab switching with ARIA updates
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panes = Array.from(document.querySelectorAll('.pane'));
+
+    function openTab(day) {
+      // hide all panes
+      panes.forEach(p => { p.style.display = 'none'; });
+      // deactivate tabs
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+
+      // show selected
+      const pane = document.getElementById('pane-' + day);
+      const tab = document.getElementById('tab-' + day);
+      if(pane && tab){
+        pane.style.display = 'block';
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected','true');
+      }
+    }
+
+    // keyboard navigation (left/right)
+    document.querySelector('.tabs').addEventListener('keydown', (e) => {
+      const focusable = tabs;
+      const idx = focusable.indexOf(document.activeElement);
+      if(e.key === 'ArrowRight') {
+        const next = focusable[(idx + 1) % focusable.length];
+        next.focus();
+      } else if(e.key === 'ArrowLeft') {
+        const prev = focusable[(idx - 1 + focusable.length) % focusable.length];
+        prev.focus();
+      } else if(e.key === 'Home') {
+        focusable[0].focus();
+      } else if(e.key === 'End') {
+        focusable[focusable.length -1].focus();
+      } else if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const day = document.activeElement.id?.replace('tab-','');
+        if(day) openTab(day);
+      }
+    });
+
+    // ensure first tab visible on load
+    openTab('monday');
+</script>
+</body>
+</html>
